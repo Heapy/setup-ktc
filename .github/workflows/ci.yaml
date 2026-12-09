@@ -37,13 +37,13 @@ jobs:
       - name: Install explicit version without cache
         uses: ./
         with:
-          version: 0.13.0
+          version: 0.14.1
           cache: 'false'
       - name: Check version output
         shell: bash
         env:
           SELECTED_VERSION: ${{ steps.setup.outputs.version }}
-        run: test "$SELECTED_VERSION" = '0.13.0'
+        run: test "$SELECTED_VERSION" = '0.14.1'
   cache-seed:
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04

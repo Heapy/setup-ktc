@@ -9,11 +9,11 @@ import { spawnSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 
 const repository = 'https://packages.jetbrains.team/maven/p/amper/amper/org/jetbrains/kotlin/kotlin-cli';
-export const defaultVersion = '0.13.0';
+export const defaultVersion = '0.14.1';
 
 export function validateVersion(value) {
   if (!/^0\.(?:1[2-9]|[2-9]\d|\d{3,})\.\d+(?:-[a-zA-Z0-9]+(?:[.-][a-zA-Z0-9]+)*)?$/.test(value)) {
-    throw new Error('version must be an exact Kotlin Toolchain version >= 0.12.0 (for example 0.13.0)');
+    throw new Error('version must be an exact Kotlin Toolchain version >= 0.12.0 (for example 0.14.1)');
   }
   return value;
 }

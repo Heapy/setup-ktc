@@ -22,7 +22,7 @@ steps:
 
 Check out your sources before setup. `auto` reads `kotlin` and/or `kotlin.bat` from
 `working-directory` without executing them. If both exist, their versions and
-distribution checksums must agree. Without wrappers it installs **0.13.0**.
+distribution checksums must agree. Without wrappers it installs **0.14.1**.
 An explicit version overrides the project pin for subsequent CLI invocations.
 Versions before 0.12 are unsupported.
 
