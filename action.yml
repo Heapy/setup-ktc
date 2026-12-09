@@ -5,7 +5,7 @@ branding:
   color: purple
 inputs:
   version:
-    description: 'Exact version >= 0.12.0, or auto to read the project wrapper (fallback: 0.13.0)'
+    description: 'Exact version >= 0.12.0, or auto to read the project wrapper (fallback: 0.14.1)'
     default: auto
   working-directory:
     description: Directory containing project wrappers, relative to the workspace
