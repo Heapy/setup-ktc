@@ -14,7 +14,7 @@ async function fixture(t, inputs = {}) {
   const checksum = createHash('sha256').update(bytes).digest('hex');
   t.mock.method(globalThis, 'fetch', async url => new Response(url.endsWith('.sha256') ? checksum : bytes));
   const env = { RUNNER_TEMP: root, GITHUB_WORKSPACE: root, RUNNER_OS: 'Linux', RUNNER_ARCH: 'X64',
-    GITHUB_EVENT_NAME: 'pull_request', INPUT_VERSION: '0.14.1', ...inputs };
+    GITHUB_EVENT_NAME: 'pull_request', INPUT_VERSION: '0.15.0', ...inputs };
   for (const key of ['GITHUB_ENV', 'GITHUB_OUTPUT', 'GITHUB_PATH']) {
     env[key] = path.join(root, key);
     await writeFile(env[key], '');

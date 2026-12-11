@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2
+
+- Default to Kotlin Toolchain 0.15.0 for projects without a wrapper. Automatic selection honors existing project pins.
+
 ## 1.1.1
 
 - Default to Kotlin Toolchain 0.14.1 when the project has no wrapper and the action uses automatic version selection. Projects with wrappers continue to use their pinned version.

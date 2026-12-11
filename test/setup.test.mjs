@@ -26,7 +26,7 @@ test('reads POSIX and Windows wrappers without executing their contents', () => 
 test('parses real upstream wrappers including dynamic reassignment statements', async () => {
   for (const file of ['kotlin', 'kotlin.bat']) {
     const content = await readFile(new URL(`./fixtures/jvm/${file}`, import.meta.url), 'utf8');
-    assert.equal(parseWrapper(content).version, '0.14.1');
+    assert.equal(parseWrapper(content).version, '0.15.0');
   }
 });
 
@@ -40,7 +40,7 @@ test('detects corrupt wrappers and malformed checksums', () => {
 test('resolves project versions, fallback, explicit override, and conflicting wrappers', async () => {
   const dir = await mkdtemp(path.join(tmpdir(), 'ktc-test-'));
   try {
-    assert.deepEqual(await resolveVersion('auto', dir), { version: '0.14.1' });
+    assert.deepEqual(await resolveVersion('auto', dir), { version: '0.15.0' });
     await writeFile(path.join(dir, 'kotlin'), wrapper);
     assert.deepEqual(await resolveVersion('auto', dir), { version: '0.13.0', checksum: sha });
     await writeFile(path.join(dir, 'kotlin.bat'), wrapper.replace('0.13.0', '0.12.2'));
@@ -91,7 +91,7 @@ test('setup exports the exact cached directories, preserves warm data, and keeps
   globalThis.fetch = async url => new Response(url.endsWith('.sha256') ? checksum : bytes);
   try {
     const env = { RUNNER_TEMP: root, GITHUB_WORKSPACE: root, RUNNER_OS: 'Linux', RUNNER_ARCH: 'X64',
-      GITHUB_EVENT_NAME: 'pull_request', INPUT_VERSION: '0.14.1' };
+      GITHUB_EVENT_NAME: 'pull_request', INPUT_VERSION: '0.15.0' };
     for (const file of ['GITHUB_ENV', 'GITHUB_OUTPUT', 'GITHUB_PATH']) {
       env[file] = path.join(root, file);
       await writeFile(env[file], '');
